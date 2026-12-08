@@ -1,30 +1,47 @@
 # MMM-CalendarforSignage
 
-**家族共有の予定を、リビングの壁掛けカレンダーに書き込む感覚をそのままデジタル化する**ための [MagicMirror²](https://magicmirror.builders/) モジュールです。
+**English** | [日本語](README.ja.md)
 
-[MMM-CalendarExt3](https://github.com/MMRIZE/MMM-CalendarExt3) や [MMM-MyGCalendar](https://github.com/johnster000/MMM-MyGCalendar) を参考に、フルHDモニターを**リビングのデジタルカレンダー端末（サイネージ）として常時表示する用途に特化**して新規に作成しました。
+A [MagicMirror²](https://magicmirror.builders/) module that brings the feeling of the family wall
+calendar in the living room to a screen: it reads shared **iCal (.ics)** feeds and draws them as a
+full-screen calendar built to be read from across the room, like a digital signage panel.
 
-- 表示は **フルスクリーン専用**（`position: "fullscreen_below"` / `"fullscreen_above"` のみを想定）
-- データソースは **iCal (.ics) URL** を解析（Google カレンダーの共有URL・非公開URLなど）
-- **2〜3m離れて見る壁掛けカレンダー**を意識した、大きな文字・高コントラストのシンプルモダンなデザイン
-- 月表示カレンダー＋「時計」「今日の予定」「直近の予定」「カレンダー凡例」のサイドパネル構成
+It was written from scratch for one purpose: keeping a Full HD monitor on the wall as an
+**always-on family calendar**, inspired by
+[MMM-CalendarExt3](https://github.com/MMRIZE/MMM-CalendarExt3) and
+[MMM-MyGCalendar](https://github.com/johnster000/MMM-MyGCalendar).
 
-![レイアウトイメージ](screenshot.png)
+- **Full-screen only** — designed for `position: "fullscreen_below"` / `"fullscreen_above"`
+- **iCal (.ics) URL** as the data source (Google Calendar public or private URL, iCloud, Outlook, …)
+- **Large text, high contrast, simple modern design** for a wall calendar viewed from 2–3 m away
+- **Month grid** plus a sidebar with a **clock**, **today's events**, **upcoming events** and a
+  **calendar colour legend**
 
----
-
-## コンセプト
-
-このモジュールは操作を前提としていません（タッチ操作・モーダル等は搭載していません）。
-リビングの壁に貼ってあるカレンダーのように、**常時ついていて、ふと見れば今日・今週・家族の予定がひと目でわかる**ことを目的にしています。
-
-- 大きな月表示グリッドで「今日がどこか」「今週何があるか」を一望
-- 画面端のサイドパネルに時計・今日の予定・直近の予定をまとめて表示
-- 家族ごと／用途ごとにカレンダーを分けて色分け表示（凡例つき）
+![Layout preview](screenshot.png)
 
 ---
 
-## インストール
+## Concept
+
+This module is not meant to be touched (there is no touch UI, no modals). Like a paper calendar on
+the wall, it is simply **always there**, so a glance tells you what is happening today, this week and
+for the rest of the family.
+
+- A large month grid showing where today is and what the week holds
+- A side panel with the clock, today's events and the next few days at a glance
+- One colour per calendar (family member or purpose), with a legend
+
+---
+
+## Requirements
+
+- MagicMirror² (any recent version)
+- Node.js — the same runtime MagicMirror² itself uses
+- [`node-ical`](https://www.npmjs.com/package/node-ical), installed with `npm install`
+
+---
+
+## Installation
 
 ```bash
 cd ~/MagicMirror/modules
@@ -33,7 +50,7 @@ cd MMM-CalendarforSignage
 npm install
 ```
 
-## 更新
+## Update
 
 ```bash
 cd ~/MagicMirror/modules/MMM-CalendarforSignage
@@ -43,142 +60,159 @@ npm install
 
 ---
 
-## iCal (.ics) URL の取得方法（Google カレンダーの例）
+## Getting an iCal (.ics) URL (Google Calendar example)
 
-1. [Google カレンダー](https://calendar.google.com) を開く
-2. 対象カレンダーの **⋮ → 設定と共有**
-3. **「カレンダーの統合」** までスクロール
-4. 家族共有カレンダーが誰でも見られる設定なら **「公開URL(iCal形式)」**、そうでなければ **「非公開URL(iCal形式)」** をコピー
+1. Open [Google Calendar](https://calendar.google.com)
+2. Open the target calendar's **⋮ → Settings and sharing**
+3. Scroll down to **"Integrate calendar"**
+4. Copy the **"Public URL to this calendar"** (iCal format) if the calendar is public, otherwise the
+   **"Secret address in iCal format"**:
    ```
    https://calendar.google.com/calendar/ical/xxxx%40group.calendar.google.com/private-xxxxxxxx/basic.ics
    ```
-5. `config.js` の `url` に貼り付ける
+5. Paste it into `url` in `config.js`
 
-> **注意:** 非公開URLは実質パスワード相当です。第三者に共有しないでください。
+> **Note:** a secret iCal address works like a password. Do not share it with anyone else, and do not
+> commit it to a public repository.
 
-他のカレンダーサービス（iCloud, Outlook など）でも、iCal形式で書き出せるURLがあれば同様に利用できます。
+Any other calendar service (iCloud, Outlook, …) works the same way as long as it can export an iCal
+URL.
 
 ---
 
-## 設定例
+## Configuration
 
-`config/config.js` の `modules` 配列に、**必ずフルスクリーン系の position** で登録してください。
+Register the module in the `modules` array of `config/config.js`, **always with a full-screen
+position**:
 
 ```javascript
 {
   module: "MMM-CalendarforSignage",
-  position: "fullscreen_below", // fullscreen_above でも可。他の position は非対応
+  position: "fullscreen_below", // "fullscreen_above" also works; other positions are not supported
   config: {
     calendars: [
       {
-        name: "家族共有",
+        name: "Family",
         url: "https://calendar.google.com/calendar/ical/xxxx%40group.calendar.google.com/private-xxxx/basic.ics",
         color: "#5B9DFF"
       },
       {
-        name: "お父さん",
+        name: "Dad",
         url: "https://calendar.google.com/calendar/ical/father%40example.com/private-xxxx/basic.ics",
         color: "#33B679"
       }
     ],
+    locale: "en-GB",
     sidebarPosition: "right",
     upcomingDays: 5,
     maxEventsPerDay: 4,
     theme: "dark",
     colorRules: [
-      { keyword: "誕生日", color: "#E91E63" },
-      { keyword: "ゴミ|ごみ", color: "#8E24AA" }
+      { keyword: "Birthday", color: "#E91E63" },
+      { keyword: "Bin|Rubbish|Garbage", color: "#8E24AA" }
     ]
   }
 }
 ```
 
-サンプル一式は [`example/config.sample.js`](example/config.sample.js) を参照してください。
+A full sample configuration is in [`example/config.sample.js`](example/config.sample.js).
 
-### 設定オプション一覧
+### Options
 
-| オプション             | デフォルト               | 説明                                                                 |
-|------------------------|--------------------------|----------------------------------------------------------------------|
-| `calendars`            | `[]`                     | `{ name, url, color }` の配列。表示するiCalソース                     |
-| `updateInterval`       | `600000`（10分）         | iCal再取得の間隔 (ms)                                                 |
-| `viewMode`             | `"month"`                | `"month"`（月表示・従来通り） / `"2weeks"`（今後2週間の大型表示）。旧コンフィグは未指定=月表示のまま |
-| `twoWeekDays`          | `14`                     | 2週間モードで表示する日数（既定14日）                                  |
-| `weekStartsOnMonday`   | `false`                  | `true` で月曜始まりの週レイアウト                                     |
-| `sidebarPosition`      | `"right"`                | サイドパネル（時計・予定一覧）の位置。`"left"` / `"right"`            |
-| `upcomingDays`         | `5`                      | 「直近の予定」に表示する日数（今日を除く）                            |
-| `maxEventsPerDay`      | `4`                      | 1マスに表示する予定の最大数。超過分は `+N` 表示（両モード共通の既定値） |
-| `maxEventsPerDayTwoWeeks` | `null`                | 2週間モード専用の1マス最大数。`null` の場合は `maxEventsPerDay` を使用（後方互換） |
-| `showLegend`           | `true`                   | カレンダーごとの色分け凡例を表示するか                                 |
-| `showSeconds`          | `false`                  | 時計に秒を表示するか                                                   |
-| `theme`                | `"dark"`                 | `"dark"` / `"light"`                                                  |
-| `colorRules`           | `[]`                     | タイトルキーワードによる色の上書き。`[{ keyword, color }]`             |
-| `locale`               | `"ja-JP"`                | 日付・時刻表記に使うロケール                                           |
-| `fadeSpeed`            | `800`                    | データ更新時のフェード速度 (ms)                                       |
-| `debug`                | `false`                  | デバッグログ出力                                                       |
+| Option | Default | Description |
+| --- | --- | --- |
+| `calendars` | `[]` | Array of `{ name, url, color }` — the iCal sources to display. |
+| `updateInterval` | `600000` (10 min) | How often the iCal feeds are fetched again (ms). |
+| `viewMode` | `"month"` | `"month"` (month grid, classic) or `"2weeks"` (large two-week view). Existing configs without this key keep the month view. |
+| `twoWeekDays` | `14` | Number of days shown in two-week mode (14 by default). |
+| `weekStartsOnMonday` | `false` | `true` lays out the month grid with Monday as the first column. |
+| `sidebarPosition` | `"right"` | Side of the clock / event panel: `"left"` or `"right"`. |
+| `upcomingDays` | `5` | Number of days (after today) listed in the "upcoming events" panel. |
+| `maxEventsPerDay` | `4` | Maximum events per day cell; the rest collapse into a `+N` badge. Default for both view modes. |
+| `maxEventsPerDayTwoWeeks` | `null` | Events per day cell in two-week mode only. When `null`, `maxEventsPerDay` is used (backwards compatible). |
+| `showLegend` | `true` | Show the per-calendar colour legend. |
+| `showSeconds` | `false` | Show seconds on the clock. |
+| `theme` | `"dark"` | `"dark"` or `"light"`. |
+| `colorRules` | `[]` | Override the colour by title keyword: `[{ keyword, color }]`. |
+| `locale` | `"ja-JP"` | Locale used for date and time formatting (set e.g. `"en-GB"` for English). |
+| `fadeSpeed` | `800` | Fade speed when the data refreshes (ms). |
+| `debug` | `false` | Log extra diagnostics to the browser console. |
 
-### 2週間モードについて
+### Two-week mode
 
-フルHD 28型を約3m離れて見る想定の大型表示モードです。機能・レイアウト構成は月表示のまま、表示期間だけ「今週（日曜始まり・上段）＋来週（下段）の2週間」に変わり、文字サイズ・マスの大きさが拡大されます。
+A large-format view aimed at a 28-inch Full HD screen watched from about 3 m. The features and layout
+stay the same as the month view; only the displayed period changes — this week (top row) and next week
+(bottom row), starting on Sunday — with larger type and bigger cells.
 
 ```javascript
 {
   module: "MMM-CalendarforSignage",
   position: "fullscreen_below",
   config: {
-    calendars: [ /* 月表示と同じ */ ],
-    viewMode: "2weeks",   // これだけ追加すればOK（他は省略可・後方互換あり）
-    // twoWeekDays: 14,              // 日数を変えたい場合のみ
-    // maxEventsPerDayTwoWeeks: 6,   // 1マスの表示件数を2週間モードだけ増やしたい場合のみ
+    calendars: [ /* same as the month view */ ],
+    viewMode: "2weeks",   // add only this; everything else is optional and backwards compatible
+    // twoWeekDays: 14,              // only if you want a different number of days
+    // maxEventsPerDayTwoWeeks: 6,   // only to show more events per cell in two-week mode
   }
 }
 ```
 
-- `viewMode` を指定しない既存コンフィグはすべて従来通り月表示になります（後方互換）。
-- `"2week"` / `"twoweeks"` / `"twoWeeks"` などの表記ゆれも `2weeks` として扱います。
-- ヘッダーは期間表示（例: `2026年9月 20日 – 10月3日`）＋「今週・来週」バッジになります。
-- 曜日とずれないよう、2週間モードは常に日曜始まりです（`weekStartsOnMonday` は月表示のみに適用）。
-- 2週間モードのマス内チップは「開始時刻 – 終了時刻＋タイトル最大2行」のカード型で、月表示（1行チップ）より10〜12文字程度まで判読できます。月表示側の見た目は変わりません。
+- Configs without `viewMode` keep the month view, unchanged (backwards compatible).
+- Spelling variants such as `"2week"`, `"twoweeks"` and `"twoWeeks"` are accepted as `2weeks`.
+- The header shows the period (e.g. `2026, September 20 – October 3`) plus a "this week / next week"
+  badge.
+- Two-week mode always starts on Sunday so it stays aligned with the weekday header
+  (`weekStartsOnMonday` only affects the month view).
+- Event chips in two-week mode are cards with "start time – end time" and a title of up to two lines,
+  so roughly 10–12 characters stay readable; the month view keeps its single-line chips.
 
-### `colorRules` について
+### `colorRules`
 
-iCalフィード（特にGoogleカレンダーの書き出し）はイベント単位の色情報を持たないことが多いため、タイトルの**キーワード一致（正規表現・大文字小文字無視）**で色を上書きできます。上から順に評価され、最初にマッチしたルールが採用されます。
+iCal feeds (Google Calendar exports in particular) often carry no per-event colour, so you can
+override the colour of an event by matching its **title with a regular expression (case-insensitive)**.
+Rules are evaluated from top to bottom and the first match wins.
 
-色の決定優先順位: **iCalの`COLOR`プロパティ**（対応ソースのみ） → **`colorRules`のキーワード一致** → **カレンダーごとの既定色 (`calendars[].color`)**
+Colour priority: **the iCal `COLOR` property** (on sources that provide it) → **a matching
+`colorRules` entry** → **the calendar's default colour (`calendars[].color`)**.
 
 ---
 
-## 画面レイアウト
+## Screen layout
 
 ```
 ┌───────────────────────────────────────────┬───────────────┐
 │                                             │   14:32       │
-│              2026年 9月                    │ 9月7日(月)    │
-│  日  月  火  水  木  金  土                │───────────────│
-│ ┌──┬──┬──┬──┬──┬──┬──┐                │ 今日の予定     │
-│ │  │  │  │ 1│ 2│ 3│ 4│                │ ・ 10:00 検診  │
+│              September 2026                 │ Mon, Sep 7    │
+│  Sun Mon Tue Wed Thu Fri Sat                │───────────────│
+│ ┌──┬──┬──┬──┬──┬──┬──┐                │ Today         │
+│ │  │  │  │ 1│ 2│ 3│ 4│                │ ・ 10:00 Checkup│
 │ ├──┼──┼──┼──┼──┼──┼──┤                │───────────────│
-│ │ 5│ 6│●7│ 8│ 9│10│11│  ← 今日強調      │ 直近の予定     │
-│ ├──┼──┼──┼──┼──┼──┼──┤                │ 9/8(火)        │
-│ │  ...                    │                │ ・ゴミ出し    │
+│ │ 5│ 6│●7│ 8│ 9│10│11│  ← today       │ Upcoming      │
+│ ├──┼──┼──┼──┼──┼──┼──┤                │ 9/8 (Tue)     │
+│ │  ...                    │                │ ・Bin day     │
 │ └──┴──┴──┴──┴──┴──┴──┘                │───────────────│
-│                                             │ ● 家族共有    │
-│                                             │ ● お父さん    │
+│                                             │ ● Family      │
+│                                             │ ● Dad         │
 └───────────────────────────────────────────┴───────────────┘
 ```
 
-- **メイン**: 月表示カレンダー。今日のマスをハイライトし、各マスに予定チップを表示
-- **サイド**: 時計／今日の予定／直近の予定（先の日ほど省略表示）／カレンダー凡例
+- **Main**: the month grid. Today's cell is highlighted and each cell shows its events as chips.
+- **Side**: clock / today's events / upcoming events (further days are abbreviated) / calendar
+  legend.
 
-`sidebarPosition: "left"` にすると左右反転します。
+`sidebarPosition: "left"` mirrors the layout.
+
+> **Interface language:** the panel headings and a few fixed labels are currently Japanese
+> (`今日の予定`, `直近の予定`, …). Dates and times follow the `locale` option, so the calendar itself
+> reads correctly in any locale.
 
 ---
 
-## 動作環境
+## Credits
 
-- MagicMirror² 本体
-- Node.js（MagicMirror本体が動作する環境と同一）
-- 依存パッケージ: [`node-ical`](https://www.npmjs.com/package/node-ical)（`npm install` で導入）
+Inspired by [MMM-CalendarExt3](https://github.com/MMRIZE/MMM-CalendarExt3) and
+[MMM-MyGCalendar](https://github.com/johnster000/MMM-MyGCalendar).
 
-## ライセンス
+## License
 
-MIT
+[MIT](LICENSE)

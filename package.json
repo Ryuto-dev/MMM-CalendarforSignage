@@ -1,13 +1,15 @@
 {
   "name": "MMM-CalendarforSignage",
   "version": "1.0.0",
-  "description": "MagicMirror² module — 家族共有の予定(iCal)をリビングの壁掛けカレンダー感覚でフルスクリーン表示するデジタルサイネージ用カレンダー",
+  "description": "MagicMirror² module that displays shared iCal (.ics) calendars as a full-screen wall calendar for a living-room digital signage display.",
   "main": "MMM-CalendarforSignage.js",
   "keywords": [
-    "MagicMirror",
+    "magicmirror",
+    "magicmirror2",
+    "magicmirror-module",
     "module",
     "calendar",
-    "iCal",
+    "ical",
     "ics",
     "family calendar",
     "digital signage",
@@ -17,7 +19,14 @@
   "author": "Ryuto-dev",
   "repository": {
     "type": "git",
-    "url": "https://github.com/Ryuto-dev/MMM-CalendarforSignage.git"
+    "url": "git+https://github.com/Ryuto-dev/MMM-CalendarforSignage.git"
+  },
+  "bugs": {
+    "url": "https://github.com/Ryuto-dev/MMM-CalendarforSignage/issues"
+  },
+  "homepage": "https://github.com/Ryuto-dev/MMM-CalendarforSignage#readme",
+  "engines": {
+    "node": ">=18"
   },
   "dependencies": {
     "node-ical": "^0.18.0"
