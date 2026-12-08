@@ -115,7 +115,8 @@ position**:
 }
 ```
 
-A full sample configuration is in [`example/config.sample.js`](example/config.sample.js).
+A full sample configuration is in [`example/config.sample.js`](example/config.sample.js) (the comments
+there are in Japanese).
 
 ### Options
 
@@ -136,7 +137,7 @@ A full sample configuration is in [`example/config.sample.js`](example/config.sa
 | `colorRules` | `[]` | Override the colour by title keyword: `[{ keyword, color }]`. |
 | `locale` | `"ja-JP"` | Locale used for date and time formatting (set e.g. `"en-GB"` for English). |
 | `fadeSpeed` | `800` | Fade speed when the data refreshes (ms). |
-| `debug` | `false` | Log extra diagnostics to the browser console. |
+| `debug` | `false` | Reserved for extra diagnostics in the browser console (not used yet). |
 
 ### Two-week mode
 
@@ -159,8 +160,7 @@ stay the same as the month view; only the displayed period changes — this week
 
 - Configs without `viewMode` keep the month view, unchanged (backwards compatible).
 - Spelling variants such as `"2week"`, `"twoweeks"` and `"twoWeeks"` are accepted as `2weeks`.
-- The header shows the period (e.g. `2026, September 20 – October 3`) plus a "this week / next week"
-  badge.
+- The header shows the period plus a badge (`今週・来週` for 14 days, or `N日間` for another length).
 - Two-week mode always starts on Sunday so it stays aligned with the weekday header
   (`weekStartsOnMonday` only affects the month view).
 - Event chips in two-week mode are cards with "start time – end time" and a title of up to two lines,
@@ -203,8 +203,9 @@ Colour priority: **the iCal `COLOR` property** (on sources that provide it) → 
 `sidebarPosition: "left"` mirrors the layout.
 
 > **Interface language:** the panel headings and a few fixed labels are currently Japanese
-> (`今日の予定`, `直近の予定`, …). Dates and times follow the `locale` option, so the calendar itself
-> reads correctly in any locale.
+> (`今日の予定`, `直近の予定`, … — the diagram above shows them in English for readability), as is the
+> `日` day suffix in the two-week header. Dates and times in the grid follow the `locale` option, so
+> the calendar itself reads correctly in any locale.
 
 ---
 
