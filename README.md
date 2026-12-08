@@ -58,6 +58,9 @@ git pull
 npm install
 ```
 
+Then **restart MagicMirror²** so the updated `node_helper.js` is loaded; reloading the mirror page
+alone is not enough.
+
 ---
 
 ## Getting an iCal (.ics) URL (Google Calendar example)
