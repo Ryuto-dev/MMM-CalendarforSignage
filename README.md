@@ -180,21 +180,24 @@ Colour priority: **the iCal `COLOR` property** (on sources that provide it) → 
 ## Screen layout
 
 ```
-┌───────────────────────────────────────────┬───────────────┐
-│                                             │   14:32       │
-│              September 2026                 │ Mon, Sep 7    │
-│  Sun Mon Tue Wed Thu Fri Sat                │───────────────│
-│ ┌──┬──┬──┬──┬──┬──┬──┐                │ Today         │
-│ │  │  │  │ 1│ 2│ 3│ 4│                │ ・ 10:00 Checkup│
-│ ├──┼──┼──┼──┼──┼──┼──┤                │───────────────│
-│ │ 5│ 6│●7│ 8│ 9│10│11│  ← today       │ Upcoming      │
-│ ├──┼──┼──┼──┼──┼──┼──┤                │ 9/8 (Tue)     │
-│ │  ...                    │                │ ・Bin day     │
-│ └──┴──┴──┴──┴──┴──┴──┘                │───────────────│
-│                                             │ ● Family      │
-│                                             │ ● Dad         │
-└───────────────────────────────────────────┴───────────────┘
+┌──────────────────────────────────────────┬─────────────────┐
+│                                          │ 14:32           │
+│              September 2026              │ Mon, Sep 7      │
+│   Sun  Mon  Tue  Wed  Thu  Fri  Sat      │─────────────────│
+│  ┌───┬───┬───┬───┬───┬───┬───┐           │ Today           │
+│  │   │   │   │ 1 │ 2 │ 3 │ 4 │           │ • 10:00 Checkup │
+│  ├───┼───┼───┼───┼───┼───┼───┤           │─────────────────│
+│  │ 5 │ 6 │ *7│ 8 │ 9 │ 10│ 11│           │ Upcoming        │
+│  ├───┼───┼───┼───┼───┼───┼───┤           │ 9/8 (Tue)       │
+│  │ 12│ 13│ 14│ 15│ 16│ 17│ 18│           │ • Bin day       │
+│  └───┴───┴───┴───┴───┴───┴───┘           │                 │
+│                                          │─────────────────│
+│                                          │ ● Family        │
+│                                          │ ● Dad           │
+└──────────────────────────────────────────┴─────────────────┘
 ```
+
+`*` marks today (highlighted in the real UI).
 
 - **Main**: the month grid. Today's cell is highlighted and each cell shows its events as chips.
 - **Side**: clock / today's events / upcoming events (further days are abbreviated) / calendar
@@ -202,10 +205,10 @@ Colour priority: **the iCal `COLOR` property** (on sources that provide it) → 
 
 `sidebarPosition: "left"` mirrors the layout.
 
-> **Interface language:** the panel headings and a few fixed labels are currently Japanese
-> (`今日の予定`, `直近の予定`, … — the diagram above shows them in English for readability), as is the
-> `日` day suffix in the two-week header. Dates and times in the grid follow the `locale` option, so
-> the calendar itself reads correctly in any locale.
+> **Interface language:** dates and times are formatted with the `locale` option, but a few labels are
+> currently Japanese only: the weekday header (`日 月 火 …`), the panel headings (`今日の予定`,
+> `直近の予定`, …) and the `日` day suffix in the two-week header. The diagram above shows them in
+> English for readability.
 
 ---
 
